@@ -1065,3 +1065,29 @@ html:lang(en) .home-support .support-label[lang="en"] { display: inline; }
 .keys .btn.key-act span:not([data-icon]) { font-size: .78rem; line-height: 1.1; }
 .keys .btn.key-act svg.ico { width: 22px; height: 22px; }
 @media (max-height: 520px) and (orientation: landscape) { .pad-actions .btn { min-height: 44px; } }
+
+/* 大廳頭像：只顯示已選頭像，按「修改」才展開八個選項 */
+.av-summary { display: flex; align-items: center; gap: 10px; }
+.av-cur { width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--gold); padding: 3px; flex: none; }
+.av-cur svg { width: 100%; height: 100%; display: block; }
+.av-cur-name { flex: 1; min-width: 0; font-weight: 800; }
+.avatar-pick[hidden] { display: none; }
+.avatar-pick { margin-top: 8px; }
+.profile .field.av-field { margin-bottom: 0; }
+
+/* 大廳聊天鈕改放獨立底列：捲動區讓出底部，浮鈕不再壓到建立／快速加入；矮螢幕（橫向）改讓出左側 */
+#scr-lobby { bottom: 80px; }
+@media (max-height: 500px) { #scr-lobby { bottom: 0; left: 76px; } }
+
+/* 手機大廳：標題已在頂列、頭像只剩一列，讓「快速加入」與「建立房間」同屏 */
+@media (max-width: 480px), (max-height: 500px) {
+  .page.lobby .page-title { display: none; }
+  .page.lobby .av-field > .f-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .page.lobby .profile .box-title { margin-bottom: 4px; }
+  .page.lobby .profile .field { margin-bottom: 6px; }
+}
+@media (max-height: 500px) {
+  .page.lobby .lobby-actions { grid-template-columns: 1fr 1fr; }
+  .page.lobby .profile { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; align-items: end; }
+  .page.lobby .profile .box-title { grid-column: 1 / -1; }
+}

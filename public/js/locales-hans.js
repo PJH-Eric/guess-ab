@@ -355,6 +355,7 @@
 "lobby.name": "暱称",
 "lobby.namePh": "不填就用默认名字",
 "lobby.avatar": "头像",
+"lobby.avatarEdit": "修改",
 "lobby.quick": "快速加入",
 "lobby.quickSub": "找一间有空位的房间，没有就帮你开一间",
 "lobby.create": "建立房间",

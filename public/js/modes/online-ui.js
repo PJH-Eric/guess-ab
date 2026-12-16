@@ -82,7 +82,7 @@
   }
   function bindAvatar(el) {
     var btns = Array.prototype.slice.call(el.querySelectorAll('.av-btn'));
-    function pick(i) { avatarSel = i; root.Store.set('avatar', i); btns.forEach(function (b, k) { b.setAttribute('aria-checked', k === i); b.tabIndex = k === i ? 0 : -1; }); }
+    function pick(i) { avatarSel = i; root.Store.set('avatar', i); var cur = $('lb-av-cur'); if (cur) { cur.innerHTML = root.GuessArt.svg('avatars', i, 'av-svg'); if (cur.nextSibling) cur.nextSibling.textContent = t('avatar.' + i); } btns.forEach(function (b, k) { b.setAttribute('aria-checked', k === i); b.tabIndex = k === i ? 0 : -1; }); }
     el.addEventListener('click', function (e) { var b = e.target.closest('.av-btn'); if (b) { pick(Number(b.getAttribute('data-av'))); root.Sound.play('pop'); } });
     el.addEventListener('keydown', function (e) {
       var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
@@ -108,7 +108,10 @@
     var html = '<div class="page lobby"><h1 class="page-title">' + esc(t('title.lobby')) + '</h1>' + statusLine() +
       '<section class="panel profile"><h2 class="box-title">' + K.icon('user') + esc(t('lobby.profile')) + '</h2>' +
       '<label class="field"><span class="f-label">' + esc(t('lobby.name')) + '</span><span class="input-wrap"><input id="lb-name" type="text" maxlength="16" autocomplete="nickname" value="' + esc(myName()) + '" placeholder="' + esc(t('lobby.namePh')) + '"></span></label>' +
-      '<div class="field"><span class="f-label">' + esc(t('lobby.avatar')) + '</span>' + avatarPicker('lb-av') + '</div></section>';
+      '<div class="field av-field"><span class="f-label">' + esc(t('lobby.avatar')) + '</span>' +
+      '<div class="av-summary"><span class="av-cur" id="lb-av-cur">' + root.GuessArt.svg('avatars', avatarSel, 'av-svg') + '</span><span class="av-cur-name">' + esc(t('avatar.' + avatarSel)) + '</span>' +
+      '<button type="button" class="btn small ghost" id="lb-av-toggle" aria-expanded="false" aria-controls="lb-av"><span>' + esc(t('lobby.avatarEdit')) + '</span></button></div>' +
+      avatarPicker('lb-av') + '</div></section>';
     if (invite) {
       html += '<section class="panel invite-box" aria-live="polite"><h2 class="box-title">' + K.icon('link') + esc(t('lobby.invited', { id: invite.room })) + '</h2><p>' + esc(t('lobby.invitedSub')) + '</p>' +
         '<div class="row-btns"><button type="button" class="btn primary" id="inv-play"' + (ok ? '' : ' disabled') + '>' + K.icon('play') + '<span>' + esc(t('lobby.invPlay')) + '</span></button>' +
@@ -123,6 +126,13 @@
     var nm = $('lb-name');
     nm.addEventListener('change', function () { root.Store.set('nickname', nm.value.trim().slice(0, 16)); Net.send({ type: 'name', name: nm.value }); });
     bindAvatar($('lb-av'));
+    $('lb-av').hidden = true;
+    $('lb-av-toggle').onclick = function () {
+      var open = $('lb-av').hidden;
+      $('lb-av').hidden = !open;
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      this.firstChild.textContent = t(open ? 'common.done' : 'lobby.avatarEdit');
+    };
     var rt = $('net-retry'); if (rt) rt.onclick = function () { Net.connect(myName()); renderLobby(); };
     $('lb-quick').onclick = function () { saveName(); Net.send({ type: 'quick', name: myName(), avatar: avatarSel }); };
     $('lb-create').onclick = openCreate;
