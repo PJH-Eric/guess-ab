@@ -109,14 +109,15 @@
     var n = cfg.spec.n;
     var repeatDigits = K.isRepeatDigits(cfg.spec);
     box.classList.toggle('repeat-digits', repeatDigits);
+    placeActs(false);   /* 先把清除／退格放回操作列，避免重建時被清掉 */
     box.innerHTML = '';
-    fitCols();
     for (var i = 0; i < n; i++) {
       var b = K.h('<button type="button" class="key" data-i="' + i + '">' + K.sym(cfg.spec, i, 'key-sym') +
         '<span class="key-cap">' + K.esc(keyLabel(i)) + '</span><span class="key-note" aria-hidden="true"></span><span class="key-used" aria-hidden="true"></span>' + (repeatDigits ? '<span class="key-remaining" aria-hidden="true"></span>' : maxBadge(i)) + '</button>');
       b.setAttribute('aria-label', K.symName(cfg.spec, i) + maxLabel(i));
       box.appendChild(b);
     }
+    fitCols();   /* 鍵都放進去後再排，清除／退格才會接在最後 */
   }
   /** 依鍵盤區實際大小算出「每顆鍵最大」的排法：符號鍵越大越好按，但不超過 92px、不小於手指大小 */
   function fitCols() {
@@ -127,7 +128,7 @@
     var gap = parseFloat(cs.columnGap) || 6;
     var W = box.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) - 6;
     var H = box.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0) - 4;
-    if (W <= 0) return;
+    if (W <= 0) { placeActs(false); return; }
     /* 鍵的上限：一般 92px，空間很大時放大到 112px */
     var cap = Math.min(112, Math.max(92, Math.floor(H / 4)));
     var aspect = H > 60 ? W / H : 4;
@@ -140,7 +141,7 @@
       if (s > best.s + 0.5 || (s >= best.s - 0.5 && fit < best.fit)) best = { s: s, cols: cols, fit: fit };
     }
     /* 數字次數標籤需要額外高度；放不下時沿用自訂捲動區。 */
-    var minSize = K.isRepeatDigits(cfg.spec) ? 64 : 40;
+    var minSize = K.isRepeatDigits(cfg.spec) ? 64 : 44;
     var size = Math.floor(best.s);
     var cols2 = best.cols;
     if (size < minSize) { size = minSize; cols2 = Math.max(1, Math.floor((W + gap) / (minSize + gap))); }
@@ -148,6 +149,29 @@
     var r2 = Math.ceil(n / cols2); cols2 = Math.ceil(n / r2);
     box.style.setProperty('--cols', String(cols2));
     box.style.setProperty('--ks', size + 'px');
+    /* 最後一排有 2 個以上空格時，清除與退格住進空格，送出獨占操作列（操作列高度不變，不影響排列計算） */
+    var spare = cols2 * Math.ceil(n / cols2) - n;
+    placeActs(spare >= 2);
+  }
+  /** 清除／退格：true＝移進按鍵格的空位，false＝回到底部操作列 */
+  function placeActs(inGrid) {
+    var box = $('keys'), bar = $('k-clear') && $('k-clear').parentNode.classList.contains('pad-actions') ? $('k-clear').parentNode : doc.querySelector('.pad-actions');
+    var c = $('k-clear'), b = $('k-back');
+    if (!box || !bar || !c || !b) return;
+    var now = c.parentNode === box;
+    if (inGrid && now) {   /* 已在格內：確保排在所有按鍵之後 */
+      if (box.lastChild !== b || b.previousSibling !== c) { box.appendChild(c); box.appendChild(b); }
+      return;
+    }
+    if (inGrid === now) return;
+    if (inGrid) {
+      c.classList.add('key-act'); b.classList.add('key-act');
+      box.appendChild(c); box.appendChild(b);
+    } else {
+      c.classList.remove('key-act'); b.classList.remove('key-act');
+      bar.insertBefore(b, bar.firstChild); bar.insertBefore(c, bar.firstChild);
+    }
+    bar.classList.toggle('submit-only', inGrid);
   }
   function colsFor(n) {
     if (n <= 6) return 6;
