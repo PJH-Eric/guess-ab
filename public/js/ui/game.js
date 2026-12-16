@@ -439,6 +439,12 @@
       var rows = mine ? mine.rows.filter(function (r) { return !r.hint; }).slice(-3) : [];
       rec.innerHTML = rows.map(function (r) { return rowHtml(r, -1, mine.spec || cfg.spec).replace(' recallable', ''); }).join('');
       rec.hidden = !rows.length;
+      var rn = $('recent-note');
+      if (rn) {
+        var lr = rows[rows.length - 1];
+        rn.hidden = !(lr && lr.guess);
+        rn.textContent = lr && lr.guess ? t('game.lastFb', { a: lr.a, b: lr.b }) : '';
+      }
     }
     /* 手機分頁的未讀提示 */
     var total = tabs.reduce(function (s, x) { return s + x.rows.length; }, 0);

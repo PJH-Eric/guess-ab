@@ -140,9 +140,11 @@
       ['levels', 'map', 'solo.levels', 'solo.levelsSub'],
       ['daily', 'calendar', 'solo.daily', 'solo.dailySub']
     ];
+    var dd = todayInfo();
     $('scr-solo').innerHTML = '<div class="page"><h1 class="page-title">' + esc(t('title.solo')) + '</h1><div class="mode-grid">' +
       items.map(function (it) {
-        return '<button type="button" class="mode-card" data-m="' + it[0] + '"><span class="mc-ico">' + K.icon(it[1]) + '</span><span class="mc-text"><b>' + esc(t(it[2])) + '</b><small>' + esc(t(it[3])) + '</small></span></button>';
+        var st = it[0] === 'daily' ? '<span class="mc-state"><i class="' + (dd.done === Core.TIERS ? 'done' : '') + '">' + esc(t('home.dailyCount', { n: dd.done, max: Core.TIERS })) + '</i></span>' : '';
+        return '<button type="button" class="mode-card" data-m="' + it[0] + '"><span class="mc-ico">' + K.icon(it[1]) + '</span><span class="mc-text"><b>' + esc(t(it[2])) + '</b><small>' + esc(t(it[3])) + '</small></span>' + st + '</button>';
       }).join('') + '</div></div>';
     $('scr-solo').querySelectorAll('[data-m]').forEach(function (b) {
       b.addEventListener('click', function () {
