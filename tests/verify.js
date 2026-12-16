@@ -565,6 +565,13 @@ test('競速選「隨機」字元集時，伺服器每局會抽出實際的字�
   assert.ok(Array.isArray(room.game.spec.cnt) && room.game.spec.cnt.length === room.game.spec.n, '可重複的局有重複對應');
 });
 
+test('線上大廳：聊天預設收合；小手機收緊名牌讓建立房間免捲動可見', () => {
+  const chat = fs.readFileSync(path.join(root, 'public/js/lobby-chat.js'), 'utf8');
+  assert.ok(/openWide: store\(K\('open'\)\) === '1'/.test(chat), '沒有紀錄時聊天要收合');
+  const css = fs.readFileSync(path.join(root, 'public/css/style.css'), 'utf8');
+  assert.ok(/@media \(max-width: 480px\) and \(max-height: 600px\) \{\s*\.page\.lobby \.profile > \.box-title \{ position: absolute/.test(css), '小手機名牌標題只留給讀屏器');
+});
+
 Promise.all(pending).then(() => {
   console.log('\n通過 ' + passed + ' 項、失敗 ' + failed + ' 項');
   process.exitCode = failed ? 1 : 0;

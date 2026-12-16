@@ -610,7 +610,7 @@ svg.res-mascot { width: 76px; height: 76px; flex: none; }
 /* ---------- 闖關 ---------- */
 #scr-levels { display: flex; flex-direction: column; }
 .levels { display: flex; flex-direction: column; height: 100%; width: 100%; max-width: 980px; padding-bottom: 0; }
-.lv-head { flex: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+.lv-head { flex: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
 .lv-head .page-title { margin: 0; }
 .lv-prog { margin: 0; font-weight: 800; color: var(--ink-soft); }
 .lv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; align-content: start; padding: 4px 10px 16px 2px; }
