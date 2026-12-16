@@ -931,9 +931,16 @@ body.result-open .toasts { top: calc(var(--top-h) + var(--safe-t) + 6px); bottom
   .big-btn { min-height: 0; padding: 10px; flex-direction: row; text-align: left; }
   .big-btn svg.ico { width: 30px; height: 30px; }
 }
+/* 窄橫屏（手機橫向）：歷史收進「歷史」分頁，鎖與鍵盤佔滿寬度，數字鍵排成四欄三排不必捲動 */
 @media (max-height: 520px) and (orientation: landscape) and (max-width: 899px) {
-  #app[data-gt="play"] .g-right { display: flex !important; }
-  #app[data-gt="hist"] .g-center, #app[data-gt="notes"] .g-center { display: flex !important; }
+  #scr-game { grid-template-columns: minmax(0, 1fr); }
+  #app[data-gt="play"] .g-right { display: none !important; }
+  #app[data-gt="hist"] .g-center, #app[data-gt="notes"] .g-center { display: none !important; }
+  #app[data-gt="hist"] .g-right, #app[data-gt="notes"] .g-right { grid-column: 1; display: flex !important; }
+  .g-tabs { grid-template-columns: repeat(3, 1fr); }
+  .g-tabs [data-gt="play"] { display: flex; }
+  .g-center .safe { flex: 1 1 50%; }
+  .g-center .pad { flex: 1 1 50%; }
 }
 /* 動態減少 */
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
