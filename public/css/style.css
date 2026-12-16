@@ -610,7 +610,7 @@ svg.res-mascot { width: 76px; height: 76px; flex: none; }
 /* ---------- 闖關 ---------- */
 #scr-levels { display: flex; flex-direction: column; }
 .levels { display: flex; flex-direction: column; height: 100%; width: 100%; max-width: 980px; padding-bottom: 0; }
-.lv-head { flex: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.lv-head { flex: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
 .lv-head .page-title { margin: 0; }
 .lv-prog { margin: 0; font-weight: 800; color: var(--ink-soft); }
 .lv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; align-content: start; padding: 4px 10px 16px 2px; }
@@ -1090,4 +1090,14 @@ html:lang(en) .home-support .support-label[lang="en"] { display: inline; }
   .page.lobby .lobby-actions { grid-template-columns: 1fr 1fr; }
   .page.lobby .profile { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; align-items: end; }
   .page.lobby .profile .box-title { grid-column: 1 / -1; }
+}
+
+/* 小手機（約 320x568）：收緊名牌與間距，讓「快速加入」與「建立房間」不用捲動就完整可見；標題僅對視覺隱藏，保留給讀屏器 */
+@media (max-width: 480px) and (max-height: 600px) {
+  .page.lobby .profile > .box-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+  .page.lobby .profile { padding: 10px 12px; margin-bottom: 10px; }
+  .page.lobby .profile .field { margin-bottom: 4px; gap: 4px; }
+  .page.lobby .net-status { padding: 8px 10px; margin-bottom: 10px; }
+  .page.lobby .lobby-actions { gap: 10px; margin-bottom: 10px; }
+  .page.lobby .lobby-actions .big-btn.small { padding: 10px 14px; }
 }
